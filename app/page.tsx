@@ -31,6 +31,13 @@ export default function Home() {
 
   const allProjects = [
     {
+      title: 'Application Security & Defensive Engineering Homelab',
+      description: 'Dokumentasi hands-on security research mengenai kerentanan OWASP Web (SQLi & XSS), analisis Web Application Firewall (SafeLine WAF), dan implementasi secure coding.',
+      image: 'https://opengraph.githubassets.com/1/rizqhnif/appsec-homelab',
+      tags: ['AppSec', 'Cybersecurity', 'OWASP', 'WAF'],
+      link: 'https://github.com/rizqhnif/appsec-homelab'
+    },
+    {
       title: 'Safe Shipping Services Website',
       description: 'Forwarder Website for safe shipping services.',
       image: '/forwarder-pic.png',
@@ -52,6 +59,18 @@ export default function Home() {
       link: 'https://github.com/rizqhnif/google-cybersecurity-portfolio'
     },
     {
+      title: 'Podcast Konflik Pembangunan Rumah Ibadah GBI Perpul Karawaci',
+      description: 'Proyek podcast bersama Pradita University yang membahas konflik pembangunan rumah ibadah GBI Perpul Karawaci dari sudut pandang toleransi dan dialog sosial.',
+      tags: ['YouTube', 'Podcast', 'Pradita University'],
+      link: 'https://youtu.be/X_RomNJGOLc?si=J8-JWDHrp-OPPg3F'
+    },
+    {
+      title: 'Videografis Konflik Gereja Gerendeng Pulo Karawaci',
+      description: 'Proyek videografis edukatif yang mengulas kronologi dan dinamika konflik Gereja Gerendeng Pulo Karawaci secara visual dan informatif.',
+      tags: ['YouTube', 'Videografis', 'Education'],
+      link: 'https://youtu.be/ttrcgPh1J58?si=Er3tJTUKuXI-KXWU'
+    },
+    {
       title: 'Podcast Video',
       description: 'Proyek podcast edukatif yang mengangkat isu stereotip Islam di TikTok untuk meningkatkan kesadaran akan pentingnya berpikir kritis terhadap konten media sosial.',
       tags: ['YouTube', 'CapCut', 'Education'],
@@ -61,7 +80,7 @@ export default function Home() {
       title: 'Video Inforgafis Animasi',
       description: 'Proyek edukatif berupa video animasi yang mengangkat isu stereotip Islam di TikTok.',
       tags: ['Animation', 'CapCut', 'Education'],
-      link : 'https://youtu.be/HhcY3ht6SIY?si=KibaCqUZlJh2fpWJ'
+      link: 'https://youtu.be/HhcY3ht6SIY?si=KibaCqUZlJh2fpWJ'
     }
   ];
 
@@ -111,15 +130,23 @@ export default function Home() {
       thumbnail: "/bluAmbassador.png",
       images: ["/bluAmbassador.png", "/bluAmbassador-2.png"], // Tambahkan banyak path gambar di sini
       description: "bluAmbassador merupakan program brand ambassador mahasiswa dari blu by BCA Digital yang berfokus pada pengembangan keterampilan komunikasi, personal branding, dan content creation melalui berbagai aktivitas kampanye digital serta promosi layanan perbankan digital kepada mahasiswa."
+    },
+    {
+      id: 5,
+      title: "JKT Go Crazy Puas Festival",
+      role: "KOL & Matcharista — AFTERMATCHA",
+      thumbnail: "/aftermatcha-2.jpg",
+      images: ["/aftermatcha-2.jpg", "/aftermatcha-1.jpg", "/aftermatcha-3.jpg"],
+      description: "Diundang langsung oleh owner AFTERMATCHA pada event JKT Go Crazy Puas Festival di Kemang Village sebagai KOL (Key Opinion Leader) sekaligus Matcharista. Selain membuat konten vlog untuk memperkenalkan brand dan keseruan acara sebagai fashion & lifestyle content creator, saya juga turun langsung meracik dan menyajikan minuman matcha kepada para pengunjung di booth."
     }
   ];
 
   // Animation variants for Apple-like reveal
   const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       filter: "blur(0px)",
       transition: { duration: 0.8, ease: [0.2, 0, 0.2, 1] }
     }
@@ -150,7 +177,7 @@ export default function Home() {
   }, [menuOpen]);
 
   return (
-    <main className="portfolio-page">    
+    <main className="portfolio-page">
       {/* NAVBAR CONTAINER */}
       <nav className={`nav-container ${showNavbar ? "show-nav" : "hide-nav"}`}>
         <div className="nav-content">
@@ -163,7 +190,7 @@ export default function Home() {
             <a href="#project">Project</a>
             <a href="#contact">Contact</a>
           </div>
-          <button 
+          <button
             className="hamburger-btn"
             onClick={(e) => {
               e.stopPropagation();
@@ -206,7 +233,7 @@ export default function Home() {
           <h1 className="namaku-title">
             <ShinyText text="Hello, I'm Hanif!" />
           </h1>
-          <p className="namaku-role">Cybersecurity Learner & Digital Creator</p>
+          <p className="namaku-role">Cybersecurity Learner & Content Creator</p>
         </div>
       </section>
 
@@ -214,7 +241,7 @@ export default function Home() {
       <section className="about-section" id="about">
         <div className="about-container">
           <div className="about-visual">
-            <motion.div 
+            <motion.div
               variants={fadeInUp}
               initial="hidden"
               whileInView="visible"
@@ -227,8 +254,8 @@ export default function Home() {
                 Open for Collaboration
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               variants={fadeInUp}
               initial="hidden"
               whileInView="visible"
@@ -255,14 +282,25 @@ export default function Home() {
             <h2 className="about-title">About Me</h2>
             <div className="about-divider" aria-hidden="true"></div>
             <div className="about-text">
-              <ScrollReveal 
-                baseOpacity={0.2} 
-                enableBlur 
+              <ScrollReveal
+                baseOpacity={0.2}
+                enableBlur
                 blurStrength={10}
                 textClassName="text-base tracking-tight md:text-lg md:tracking-wide"
               >
-                Welcome to my personal website! I&apos;m Muhammad Rizqi Hanif, an IT student dedicated to continuous learning, structured problem-solving, and digital innovation. My tech journey started with a fascination for UI/UX, but as I explored deeper, I found my true passion in Cybersecurity. I love the challenge of dissecting complex systems, understanding how they function under the hood, and learning how to keep them secure. Currently, I am actively sharpening my knowledge through cybersecurity professional courses on Coursera. Whenever I encounter complex bugs or get stuck on a technical roadblock, my immediate instinct is to research deeply, leverage AI tools responsibly, and experiment until the problem is solved.
+                Welcome to my personal website! I&apos;m Muhammad Rizqi Hanif, an IT student dedicated to continuous learning, structured problem-solving, and digital innovation. My tech journey started with a fascination for UI/UX, but as I explored deeper, I found my true passion in Cybersecurity. I love the challenge of dissecting complex systems, understanding how they function under the hood, and learning how to keep them secure. Currently, I am actively sharpening my knowledge through cybersecurity professional courses on Coursera. Beyond tech, I am also a Fashion Content Creator on TikTok, where I share styling ideas, outfit inspiration, and creative lifestyle content. Whenever I encounter complex bugs or creative challenges, my immediate instinct is to research deeply, leverage AI tools responsibly, and experiment until I find the best solution.
               </ScrollReveal>
+              <div className="mt-6">
+                <a
+                  href="https://www.tiktok.com/@rizqhnif?_r=1&_t=ZS-9C2vJqVHLZI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white/50 text-sm font-medium text-white transition-all hover:bg-white/10"
+                >
+                  <span>TikTok @rizqhnif — Fashion Content</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -328,7 +366,7 @@ export default function Home() {
       {/* SEKSI PROJECT */}
       <section className="project-section" id="project">
         <h2 className="experience-title">Selected Projects</h2>
-        
+
         <div className="new-projects-grid">
           {displayedProjects.map((project, idx) => (
             <motion.div
@@ -370,7 +408,7 @@ export default function Home() {
 
         {!showAll && allProjects.length > initialLimit && (
           <div className="flex justify-center mt-12">
-            <button 
+            <button
               onClick={() => setShowAll(true)}
               className="px-8 py-3 bg-transparent border border-white/20 hover:border-white/50 rounded-full text-white transition-all cursor-pointer font-medium"
             >
