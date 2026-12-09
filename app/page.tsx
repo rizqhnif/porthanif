@@ -102,10 +102,10 @@ export default function Home() {
     {
       id: 1,
       title: "Pradita Future Expert",
-      role: "Video Content Competition",
+      role: "3rd Place — Video Content Competition",
       thumbnail: "juara-rame.png",
       images: ["juara-rame.png", "/juara.png"], // Tambahkan banyak path gambar di sini
-      description: "I have been exploring cybersecurity through platforms such as OverTheWire and CTF challenges to strengthen my understanding of Linux fundamentals, security concepts, and problem solving through hands-on practice."
+      description: "Berhasil meraih Juara 3 dalam kompetisi pembuatan video kreatif Pradita Future Expert yang bertujuan untuk memperkenalkan dan mengomunikasikan Pradita Values secara menarik. Melalui lomba ini, saya dan tim mengasah kemampuan storytelling, produksi video, dan penyampaian pesan kreatif."
     },
     {
       id: 2,
