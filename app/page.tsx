@@ -19,6 +19,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [certFilter, setCertFilter] = useState<"all" | "google" | "other">("all");
 
   useEffect(() => {
     const handleResize = () => {
@@ -141,6 +142,86 @@ export default function Home() {
     }
   ];
 
+  const certificates = [
+    {
+      id: "tools-linux-sql",
+      title: "Tools of the Trade: Linux and SQL",
+      issuer: "Google · Coursera",
+      type: "Course Certificate",
+      category: "google" as const,
+      date: "Jun 5, 2026",
+      image: "/certificates/tools-of-the-trade-linux-sql.png",
+      pdf: "/certificates/tools-of-the-trade-linux-sql.pdf",
+      verifyUrl: "https://coursera.org/verify/OWMI9UJZPI85",
+      description: "Menguasai fondasi sistem operasi Linux, penggunaan command-line interface (CLI), manajemen file dan hak akses, serta kueri SQL untuk analisis data keamanan siber."
+    },
+    {
+      id: "pradifest-2026",
+      title: "Fasilitator Pradifest 2026",
+      issuer: "Pradita University",
+      type: "Appreciation Certificate",
+      category: "other" as const,
+      date: "May 7, 2026",
+      image: "/certificates/pradifest-2026.png",
+      pdf: "/certificates/pradifest-2026.pdf",
+      verifyUrl: null,
+      description: "Sertifikat apresiasi resmi dari Rektor Pradita University atas partisipasi dan kontribusi aktif sebagai fasilitator dalam menyukseskan kegiatan Pradifest 2026."
+    },
+    {
+      id: "connect-and-protect",
+      title: "Connect and Protect: Networks and Network Security",
+      issuer: "Google · Coursera",
+      type: "Course Certificate",
+      category: "google" as const,
+      date: "Apr 5, 2026",
+      image: "/certificates/connect-and-protect.png",
+      pdf: "/certificates/connect-and-protect.pdf",
+      verifyUrl: "https://coursera.org/verify/1D2NPYE62JA6",
+      description: "Mempelajari arsitektur jaringan komputer, protokol TCP/IP, konfigurasi firewall dan VPN, serta teknik deteksi dan mitigasi ancaman keamanan jaringan."
+    },
+    {
+      id: "play-it-safe",
+      title: "Play It Safe: Manage Security Risks",
+      issuer: "Google · Coursera",
+      type: "Course Certificate",
+      category: "google" as const,
+      date: "Mar 10, 2026",
+      image: "/certificates/play-it-safe.png",
+      pdf: "/certificates/play-it-safe.pdf",
+      verifyUrl: "https://coursera.org/verify/1CQL3DHAN59D",
+      description: "Mendalami manajemen risiko keamanan siber, framework NIST CSF, pelaksanaan audit keamanan, serta pemanfaatan SIEM dan playbook respons insiden."
+    },
+    {
+      id: "command-line-linux",
+      title: "Command Line in Linux",
+      issuer: "Coursera Project Network",
+      type: "Project Certificate",
+      category: "other" as const,
+      date: "Mar 9, 2026",
+      image: "/certificates/command-line-in-linux.png",
+      pdf: "/certificates/command-line-in-linux.pdf",
+      verifyUrl: "https://coursera.org/verify/VZJB6I2B480B",
+      description: "Proyek praktik langsung mengoperasikan terminal Linux untuk navigasi direktori, manipulasi file, manajemen proses, dan otomasi perintah dasar."
+    },
+    {
+      id: "foundations-cybersecurity",
+      title: "Foundations of Cybersecurity",
+      issuer: "Google · Coursera",
+      type: "Course Certificate",
+      category: "google" as const,
+      date: "Mar 3, 2026",
+      image: "/certificates/foundations-of-cybersecurity.png",
+      pdf: "/certificates/foundations-of-cybersecurity.pdf",
+      verifyUrl: "https://coursera.org/verify/BRF93PIIQ3PY",
+      description: "Memahami dasar-dasar keamanan informasi, peran analis keamanan siber, etika profesi, serta pengenalan ancaman, kerentanan, dan tools keamanan modern."
+    }
+  ];
+
+  const filteredCertificates =
+    certFilter === "all"
+      ? certificates
+      : certificates.filter((cert) => cert.category === certFilter);
+
   // Animation variants for Apple-like reveal
   const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
@@ -188,6 +269,7 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#work">Experience</a>
             <a href="#project">Project</a>
+            <a href="#certificates">Certificates</a>
             <a href="#contact">Contact</a>
           </div>
           <button
@@ -212,6 +294,7 @@ export default function Home() {
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#work" onClick={() => setMenuOpen(false)}>Experience</a>
           <a href="#project" onClick={() => setMenuOpen(false)}>Project</a>
+          <a href="#certificates" onClick={() => setMenuOpen(false)}>Certificates</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </div>
       </div>
@@ -416,6 +499,158 @@ export default function Home() {
             </button>
           </div>
         )}
+      </section>
+
+      {/* SEKSI CERTIFICATES */}
+      <section className="certificates-section" id="certificates">
+        <motion.div
+          className="certificates-header"
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+        >
+          <span className="certificates-kicker">Credentials</span>
+          <h2 className="certificates-title">Certificates &amp; Credentials</h2>
+          <p className="certificates-subtitle">
+            Verified milestones from Google Cybersecurity courses, hands-on Linux projects, and campus leadership.
+          </p>
+
+          <div className="certificates-filters" role="tablist" aria-label="Filter certificates">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={certFilter === "all"}
+              className={`cert-filter-btn ${certFilter === "all" ? "active" : ""}`}
+              onClick={() => setCertFilter("all")}
+            >
+              <span>All</span>
+              <span className="cert-filter-count">{certificates.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={certFilter === "google"}
+              className={`cert-filter-btn ${certFilter === "google" ? "active" : ""}`}
+              onClick={() => setCertFilter("google")}
+            >
+              <span>Google Cybersecurity</span>
+              <span className="cert-filter-count">
+                {certificates.filter((c) => c.category === "google").length}
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={certFilter === "other"}
+              className={`cert-filter-btn ${certFilter === "other" ? "active" : ""}`}
+              onClick={() => setCertFilter("other")}
+            >
+              <span>Linux &amp; Campus</span>
+              <span className="cert-filter-count">
+                {certificates.filter((c) => c.category === "other").length}
+              </span>
+            </button>
+          </div>
+        </motion.div>
+
+        <div className="certificates-grid">
+          {filteredCertificates.map((cert, idx) => (
+            <motion.div
+              key={cert.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Dialog>
+                <DialogTrigger asChild>
+                  <button type="button" className="cert-card">
+                    <div className="cert-preview-frame">
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        className="cert-preview-img"
+                        loading="lazy"
+                      />
+                      <div className="cert-preview-overlay">
+                        <span className="cert-preview-pill">Inspect Certificate ↗</span>
+                      </div>
+                    </div>
+
+                    <div className="cert-card-body">
+                      <div className="cert-meta-row">
+                        <span className="cert-issuer-badge">
+                          <span className="cert-verified-dot" aria-hidden="true" />
+                          {cert.issuer}
+                        </span>
+                        <span className="cert-date">{cert.date}</span>
+                      </div>
+
+                      <h3 className="cert-card-title">{cert.title}</h3>
+
+                      <div className="cert-card-footer">
+                        <span className="cert-type-tag">{cert.type}</span>
+                        <span className="cert-inspect-hint">
+                          {cert.verifyUrl ? "Verified ↗" : "View PDF ↗"}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </DialogTrigger>
+
+                <DialogContent className="cert-dialog sm:max-w-3xl">
+                  <div className="cert-dialog-stage">
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="cert-dialog-img"
+                    />
+                  </div>
+
+                  <div className="cert-dialog-badges">
+                    <span className="cert-issuer-badge">
+                      <span className="cert-verified-dot" aria-hidden="true" />
+                      {cert.issuer}
+                    </span>
+                    <span className="cert-type-tag">{cert.type}</span>
+                    <span className="cert-type-tag">{cert.date}</span>
+                  </div>
+
+                  <DialogHeader>
+                    <DialogTitle className="dialog-title">
+                      {cert.title}
+                    </DialogTitle>
+                    <DialogDescription className="dialog-description">
+                      {cert.description}
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <div className="cert-dialog-actions">
+                    {cert.verifyUrl && (
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-btn-primary"
+                      >
+                        Verify on Coursera ↗
+                      </a>
+                    )}
+                    <a
+                      href={cert.pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cert.verifyUrl ? "cert-btn-secondary" : "cert-btn-primary"}
+                    >
+                      Open Official PDF ↗
+                    </a>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       {/* CONTACT SECTION */}
